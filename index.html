@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Підготовка на Співбесіду - L-1A та L-1B курси</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+        
+        nav {
+            background: #f8f9fa;
+            padding: 20px;
+            border-bottom: 2px solid #667eea;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+        
+        nav button {
+            padding: 12px 24px;
+            border: none;
+            background: #667eea;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        nav button:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        nav button.active {
+            background: #764ba2;
+            border: 2px solid #667eea;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .section {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+        
+        .section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .section h2 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 15px;
+        }
+        
+        .qa-block {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+        
+        .qa-block:hover {
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+            transform: translateX(5px);
+        }
+        
+        .qa-block strong {
+            color: #764ba2;
+            font-size: 1.1em;
+            display: block;
+            margin-bottom: 10px;
+            cursor: pointer;
+            user-select: none;
+        }
+        
+        .qa-block strong:hover {
+            color: #667eea;
+        }
+        
+        .answer {
+            margin-top: 10px;
+            padding: 15px;
+            background: white;
+            border-radius: 5px;
+            line-height: 1.8;
+            display: none;
+        }
+        
+        .answer.show {
+            display: block;
+        }
+        
+        .diagram {
+            margin: 20px 0;
+            padding: 15px;
+            background: #fff;
+            border-radius: 5px;
+            border: 2px solid #667eea;
+        }
+        
+        code {
+            background: #f0f0f0;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #d63384;
+        }
+        
+        .key-info {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        
+        footer {
+            background: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            border-top: 2px solid #667eea;
+            color: #666;
+        }
+        
+        .number-badge {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            text-align: center;
+            line-height: 30px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+            
+            nav {
+                flex-direction: column;
+            }
+            
+            nav button {
+                width: 100%;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎖️準備到軍事面試</h1>
+            <p>Коротки лаконічні відповіді для усної співбесіди (L-1A та L-1B курси)</p>
+        </header>
+        
+        <nav>
+            <button class="active" onclick="showSection('section1')">Розділ 1: Тактична підготовка</button>
+            <button onclick="showSection('section2')">Розділ 2: Бойове забезпечення</button>
+            <button onclick="showSection('section3')">Розділ 3: Гуманітарне забезпечення</button>
+            <button onclick="showSection('section4')">Розділ 4: Організація зв'язку</button>
+            <button onclick="showSection('section5')">Розділ 5: Системи зв'язку</button>
+        </nav>
+        
+        <div class="content">
+            <!-- РОЗДІЛ 1 -->
+            <div id="section1" class="section active">
+                <h2>📚 Розділ 1: Тактична та вогнева підготовка</h2>
+                
+                <div class="qa-block">
+                    <strong><span class="number-badge">1</span>ТТХ 9мм пістолета Макарова ПМ.</strong>
+                    <div class="answer show">
+                        <strong>Калібр:</strong> 9×18 мм<br>
+                        <strong>Вісь каналу:</strong> 110 мм<br>
+                        <strong>Маса:</strong> 795 г<br>
+                        <strong>Розрядність магазину:</strong> 8 набоїв<br>
+                        <strong>Прицільна дистанція:</strong> до 50 м
+                    </div>
+                </div>
+                
+                <div class="qa-block">
+                    <strong><span class="number-badge">2</span>ТТХ 5.45мм автомата Калашникова АК-74.</strong>
+                    <div class="answer">
+                        <strong>Калібр:</strong> 5,45×39 мм<br>
+                        <strong>Довжина:</strong> 943 мм<br>
+                        <strong>Маса:</strong> 3,6 кг<br>
+                        <strong>Магазин:</strong> 30 набоїв<br>
+                        <strong>Прицільна дальність:</strong> до 1000 м<br>
+                        <strong>Темп стрільби:</strong> 600 пострілів/хв
+                    </div>
+                </div>
+                
+                <div class="qa-block">
+                    <strong><span class="number-badge">3</span>Будова, основні частини і механізми пістолета ПМ.</strong>
+                    <div class="answer">
+                        <div class="diagram">
+                            <strong>Основні частини:</strong><br>
+                            • <strong>Ствол</strong> - канал для руху снаряда<br>
+                            • <strong>Затвор</strong> - закриває ствіл, утримує набій<br>
+                            • <strong>Пружина затвора</strong> - повертає затвор<br>
+                            • <strong>Курок</strong> - вдарює по бойику<br>
+                            • <strong>Запальник</strong> - запалює заряд<br>
+                            • <strong>Магазин</strong> - утримує набої<br>
+                            • <strong>Рукавка</strong> - утримання рукою
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="qa-block">
+                    <strong><span class="number-badge">4</span>Будова, основні частини і механізми автомата АК-74.</strong>
+                    <div class="answer">
+                        <div class="diagram">
+                            <strong>Основні вузли:</strong><br>
+                            • <strong>Ствіл та ствольна коробка</strong><br>
+                            • <strong>Газова трубка</strong> - передає гази<br>
+                            • <strong>Поворотний затвір</strong> - запирає ствіл<br>
+                            • <strong>Пружинно-буферна група</strong><br>
+                            • <strong>Курок та спусковий механізм</strong><br>
+                            • <strong>Магазин та рукавка</strong>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="qa-block">
+                    <strong><span class="number-badge">5</span>Порядок невправного розбирання пістолета ПМ.</strong>
+                    <div class="answer">
+                        <strong>Послідовність:</strong><br>
+                        1. Перевірити наявність боєприпасів<br>
+                        2. Відтягти затвор назад<br>
+                        3. Відтягти пружину затвора<br>
+                        4. Зняти ствільний канал<br>
+                        5. Розтягти напрямок пружини<br>
+                        6. Зняти курок та запальник (якщо потрібно)
+                    </div>
+                </div>
+                
+                <div class="qa-block">
+                    <strong><span class="number-badge">6</span>Порядок невправного розбирання автомата АК-74.</strong>
+                    <div class="answer">
+                        <strong>Послідовність:</strong><br>
+                        1. Вийняти магазин<br>
+                        2. Відтягти затвір назад<br>
+                        3. Вийняти з каналу стовбура<br>
+                        4. Вийняти газову трубку та пружину<br>
+                        5. Вийняти поворотний затвір<br>
+                        6. Вийняти пружину та буфер<br>
+                        <div class="key-info">Ключ: послідовність витягування від живого до мертвого кінця!</div>
+                    </div>
+                </div>
+                
+                <div class="qa-block">
+                    <strong><span class="number-badge">7</span>Дайте визначення "балістика" - це...?</strong>
+                    <div class="answer">
+                        <strong>Балістика</strong> - наука про рух снаряда в стволі, у повітрі та в момент удару.<br><br>
+                        <strong>Розділи:</strong><br>
+                        • <strong>Внутрішня</strong> - у стволі<br>
+                        • <strong>Зовнішня</strong> - у повітрі<br>
+                        • <strong>Експериментальна</strong> - у момент удару
+                    </div>
+                </div>
+                
+                <div class="qa-block">
+                    <strong><span class="number-badge">8</span>Чинники потужності розповсюдження зі зброєю.</strong>
+                    <div class="answer">
+                        <strong>Енергія вибуху пороху передається через:</strong><br>
+                        1. <strong>Прямий тиск газів</strong> - вдавлює снаряд у ствіл<br>
+                        2. <strong>Теплова енергія</strong> - розширює гази<br>
+                        3. <strong>Кінетична енергія</strong> - швидкість руху снаряда<br>
+                        4. <strong>Звукова енергія</strong> - звук пострілу
+                    </div>
+                </div>
+                
+                <div class="qa-block">
+                    <strong><span class="number-badge">9</span>Назвіть види військ у структурі ЗС України. Опишіть структуру Сухопутних військ.</strong>
+                    <div class="answer">
+                        <strong>Види ЗС України:</strong><br>
+                        • Сухопутні війська (СВ)<br>
+                        • Військово-Морські Сили (ВМС)<br>
+                        • Військово-Повітряні Сили (ВПС)<br>
+                        • Сили територіальної оборони (СТО)<br>
+                        • Національна гвардія<br><br>
+                        <div class="diagram">
+                            <strong>Структура СВ:</strong><br>
+                            Командування → Оперативні командування → Бригади → Батальйони → Роти → Відділення
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="qa-block">
+                    <strong><span class="number-badge">10</span>Тактико-технічні характеристики БМП 2.</strong>
+                    <div class="answer">
+                        <strong>БМП-2 (Бойова машина піхоти):</strong><br>
+                        • <strong>Экипаж + десант:</strong> 3 + 7 осіб<br>
+                        • <strong>Маса:</strong> 13,2 т<br>
+                        • <strong>Довжина:</strong> 6,7 м<br>
+                        • <strong>Броня:</strong> сталева<br>
+                        • <strong>Озброєння:</strong> 30-мм гармата, кулемет ПКТ, ПТКР<br>
+                        • <strong>Швидкість:</strong> до 65 км/год<br>
+                        • <strong>Запас ходу:</strong> 500 км
+                    </div>
+                </div>
+            </div>
+            
+            <!-- РОЗДІЛ 2 -->
+            <div id="section2" class="section">
+                <h2>⚔️ Розділ 2: Бойове забезпечення та повсякдення діяльність</h2>
+                
+                <div class="qa-block">
+                    <strong><span class="number-badge">1</span>Вкажіть основні типи протитанкових мін, що застосовуються Збройними Силами України.</strong>
+                    <div class="answer">
+                        <strong>Основні типи:</strong><br>
+                        • <strong>ПТМ-1</strong> - 10 кг (радіус дії 1-2 м)<br>
+                        • <strong>ПТМ-3</strong> - спеціальна<br>
+                        • <strong>ПТМ-4</strong> - протиперсональна функція<br>
+                        • <strong>Т-72</strong> - саморобні мини<br>
+                        <div class="key-info">Вибух навколо танка дезорієнтує екіпаж, пошкоджує ходовою частині.</div>
+                    </div>
+                </div>
+                
+                <div class="qa-block">
+                    <strong><span class="number-badge">2</span>Вкажіть основні типи протиперсональних (класифікація) мін, що застосовуються Збройними Силами України.</strong>
+                    <div class="answer">
+                        <strong>Класифікація протиперсональних мін:</strong><br>
+                        • <strong>Щокових розпорюючих</strong> - вибух від щоку<br>
+                        • <strong>Натискних</strong> - вибух від наступання<br>
+                        • <strong>Порційних (кассетних)</strong> - кількажбільше ураженням<br>
+                        • <strong>Дистанційних</strong> - командного підривання<br>
+                        • <strong>Комбінованих</strong> - кілька способів підривання
+                    </div>
+                </div>
+                
+                <div class="qa-block">
+                    <strong><span class="number-badge">3</span>Основні завдання інженерного забезпечення.</strong>
+                    <div class="answer">
+                        <strong>Завдання:</strong><br>
+                        1. <strong>Розмінування</strong> територій та шляхів<br>
+                        2. <strong>Маскування</strong> позицій та об'єктів<br>
+                        3. <strong>Укріплення</strong> позицій (окопи, блиндажі)<br>
+                        4. <strong>Переправи</strong> через водні перешкоди<br>
+                        5. <strong>Руйнування</strong> об'єктів противника<br>
+                        6. <strong>Розвідка</strong> та видалення мін
+                    </div>
+                </div>
+                
+                <div class="qa-block">
+                    <strong><span class="number-badge">4</span>Класифікація бойових токсичних хімічних речовин.</strong>
+                    <div class="answer">
+                        <strong>За видом та впливом:</strong><br>
+                        • <strong>Нервово-паралітичні</strong> (Іприт, Зарін) - блокуюють нервову систему<br>
+                        • <strong>Шкіро-наривні</strong> (Іприт) - ураження шкіри<br>
+                        • <strong>Задушливі</strong> (Хлор, Фосген) - ураження дихальних шляхів<br>
+                        • <strong>Сльозивні</strong> (Хлораціцин) - лакуючий ефект<br>
+                        • <strong>Психотропні</strong> - ураження ЦНС
+                    </div>
+                </div>
+                
+                <div class="qa-block">
+                    <strong><span class="number-badge">5</span>Які основні ураженні фактори ядерного вибуху?</strong>
+                    <div class="answer">
+                        <div class="diagram">
+                            <strong>Фактори ураження:</strong><br>
+                            1. <strong>Ударна хвиля</strong> - тиск та рух повітря<br>
+                            2. <strong>Теплове випромінювання</strong> - опіки<br>
+                            3. <strong>Проникаюча радіація</strong> - нейтрони та гамма-промені<br>
+                            4. <strong>Залишкова радіоактивність</strong> - довгострокове забруднення<br>
+                            5. <strong>Електромагнітний імпульс</strong> - вихід з ладу техніки
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="qa-block">
+                    <strong><span class="number-badge">6</span>За яких умов загальноввійськовий захисний комплект (ЗЗК) використовується у виглді композиція?</strong>
+                    <div class="answer">
+                        <strong>Комплект містить:</strong><br>
+                        • Протигаз (ПМК-3)<br>
+                        • Химзахисний костюм<br>
+                        • Перчатки<br>
+                        • Чоботи<br><br>
+                        <strong>Використовується при:</strong> хімічній, біологічній або радіаційній загрозі
+                    </div>
+                </div>
+                
+                <div class="qa-block">
+                    <strong><span class="number-badge">7</span>Що таке магнітний азимут?</strong>
+                    <div class="answer">
+                        <strong>Магнітний азимут</strong> - кут між магнітним меридіаном та напрямком на об'єкт, вимірюється за годинниковою стрілкою від 0° до 360°<br><br>
+                        <strong>Використовується:</strong> навігація, орієнтування на місцевості<br>
+                        <strong>Вимірюється:</strong> компасом (буссоллю)
+                    </div>
+                </div>
+                
+                <div class="qa-block">
+                    <strong><span class="number-badge">8</span>Що таке масштаб карти?</strong>
+                    <div class="answer">
+                        <strong>Масштаб</strong> - відношення відстані на карті до реальної відстані на місцевості<br><br>
+                        <strong>Види:</strong><br>
+                        • <strong>Числовий</strong> (1:50000)<br>
+                        • <strong>Лінійний</strong> (графічний) - лінійка на карті<br>
+                        • <strong>Іменований</strong> (у 1 см 500 м)<br><br>
+                        <strong>Приклад:</strong> 1:50000 означає: 1 см на карті = 50000 см на місцевості = 500 м
+                    </div>
+                </div>
+                
+                <div class="qa-block">
+                    <strong><span class="number-badge">9</span>Вкажіть ознаки критичної кровотечі з кінцівок, що потребує накладання турніке.</strong>
+                    <div class="answer">
+                        <strong>Ознаки:</strong><br>
+                        ✓ <strong>Артеріальна кровотеча</strong> - яскрава кров, б'ється фонтаном<br>
+                        ✓ <strong>Масивна кровотеча</strong> - обіл, крові більше 15% от об'єму<br>
+                        ✓ <strong>Крові не зупинити повʼязуванням</strong><br>
+                        ✓ <strong>Пульс відсутній</strong> дистальніше рани<br>
+                        ✓ <strong>Людина в шоці</strong> або втрачає свідомість
+                    </div>
+                </div>
+                
+                <div class="qa-block">
+                    <strong><span class="number-badge">10</span>У чому полягає конверсія турніке?</strong>
+                    <div class="answer">
+                        <strong>Конверсія турніке</strong> - переведення туго затягнутої повʼязки на артеріальний турніке для зупинення артеріальної кровотечі.<br><br>
+                        <strong>Правила накладання:</strong><br>
+                        1. Накласти на 5-7 см вище рани<br>
+                        2. Затягти до зупинення кровотечі<br>
+                        3. Час накладання: максимум 2 години (позначити час на турніке)<br>
+                        4. При довшому часі - некроз тканин
+                    </div>
+                </div>
+            </div>
+            
+            <!-- РОЗДІЛ 3 -->
+            <div id="section3" class="section">
+                <h2>🕊️ Розділ 3: Військово-гуманітарне забезпечення</h2>
+                
+                <div class="qa-block">
+                    <strong><span class="number-badge">1</span>Що таке військове лідерство?</strong>
+                    <div class="answer">
+                        <strong>Військове лідерство</strong> - здатність командира керувати, мотивувати та спрямовувати особовий склад на виконання бойових завдань в умовах невизначеності та небезпеки.<br><br>
+                        <strong>Компоненти:</strong><br>
+                        • Знання та вміння<br>
+                        • Мораль та дух<br>
+                        • Довіра та авторитет
+                    </div>
+                </div>
+                
+                <div class="qa-block">
+                    <strong><span class="number-badge">2</span>В чому полягає відмінність між лідером?</strong>
+                    <div class="answer">
+                        <strong>Лідер:</strong><br>
+                        • Має послідовників, а не підлеглих<br>
+                        • Вдохновляє та мотивує<br>
+                        • Розвиває потенціал команди<br>
+                        • Несе відповідальність<br><br>
+                        <strong>Менеджер:</strong><br>
+                        • Має підлеглих, яких призначено<br>
+                        • Контролює та розпоряджається<br>
+                        • Виконує регламент та правила
+                    </div>
+                </div>
+                
+                <div class="qa-block">
+                    <strong><span class="number-badge">3</span>Як Ви розумієте управління та лідерство?</strong>
+                    <div class="answer">
+                        <strong>Управління:</strong> координація ресурсів, планування, контроль<br>
+                        <strong>Лідерство:</strong> вдохновення людей, створення бачення, розвиток<br><br>
+                        <strong>Лідер-менеджер:</strong> поєднує обидва - керує ефективно та лідує натхненно
+                    </div>
+                </div>
+                
+                <div class="qa-block">
+                    <strong><span class="number-badge">4</span>Хто такий лідер та які типи лідерів існують?</strong>
+                    <div class="answer">
+                        <div class="diagram">
+                            <strong>Типи лідерів:</strong><br>
+                            🎯 <strong>Автократичний</strong> - директивний, централізоване управління<br>
+                            🤝 <strong>Демократичний</strong> - участь команди, обговорення<br>
+                            🕐 <strong>Невтральний</strong> - мінімальне втручання, самоконтроль<br>
+                            💡 <strong>Трансформаційний</strong> - вдохновляє до змін та розвитку
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="qa-block">
+                    <strong><span class="number-badge">5</span>Що Ви розумієте під поняттям мотивація?</strong>
+                    <div class="answer">
+                        <strong>Мотивація</strong> - спонукання людей до дій для досягнення цілі.<br><br>
+                        <strong>Теорія Маслоу:</strong><br>
+                        1️⃣ Фізіологічні потреби (їжа, сон)<br>
+                        2️⃣ Безпека<br>
+                        3️⃣ Соціальні (спільність)<br>
+                        4️⃣ Самоповага<br>
+                        5️⃣ Самоактуалізація
+                    </div>
+                </div>
+                
+                <div class="qa-block">
+                    <strong><span class="number-badge">6</span>Що Ви розумієте слово місцеве?</strong>
+                    <div class="answer">
+                        <strong>Місцеве</strong> - те що відноситься до певної місцевості, регіону, громади.<br><br>
+                        <strong>У військовому контексті:</strong> місцеве управління, місцеві союзники, місцева розвідка
+                    </div>
+                </div>
+                
+                <div class="qa-block">
+                    <strong><span class="number-badge">7</span>Що таке конфлікт та які види конфліктів Ви знаєте?</strong>
+                    <div class="answer">
+                        <strong>Конфлікт</strong> - зіткнення інтересів, думок, цілей між особами або групами.<br><br>
+                        <strong>Види конфліктів:</strong><br>
+                        • Внутрішньо-особистісний<br>
+                        • Міжособистісний<br>
+                        • Групові<br>
+                        • Організаційні<br>
+                        • Міжнаціональні
+                    </div>
+                </div>
+                
+                <div class="qa-block">
+                    <strong><span class="number-badge">8</span>Що є основним завданням Міжнародного гуманітарного права?</strong>
+                    <div class="answer">
+                        <strong>Завдання МГП:</strong><br>
+                        ✓ Захист цивільного населення<br>
+                        ✓ Гуманне поводження з військовополонених<br>
+                        ✓ Скорочення людських страждань<br>
+                        ✓ Запобігання тортурам та жорстокості<br>
+                        ✓ Визначення законних методів ведення війни<br><br>
+                        <strong>Основа:</strong> Женевські конвенції
+                    </div>
+                </div>
+                
+                <div class="qa-block">
+                    <strong><span class="number-badge">9</span>Хто є суб'єктами забезпечення національної безпеки України?</strong>
+                    <div class="answer">
+                        <strong>Суб'єкти:</strong><br>
+                        1. <strong>Президент</strong> - Верховний Головнокомандувач<br>
+                        2. <strong>РНБО</strong> - Рада національної безпеки<br>
+                        3. <strong>Мінлиці</strong> - Міністерство Оборони<br>
+                        4. <strong>ЗСУ</strong> - Збройні Сили України<br>
+                        5. <strong>СБУ</strong> - Служба безпеки<br>
+                        6. <strong>Національна поліція</strong><br>
+                        7. <strong>ДПСУ</strong> - Прикордонна служба
+                    </div>
+                </div>
+                
+                <div class="qa-block">
+                    <strong><span class="number-badge">10</span>Як Ви розумієте поняття "емоційна компетентність"?</strong>
+                    <div class="answer">
+                        <strong>Емоційна компетентність</strong> - здатність розпізнавати, розуміти та керувати власними емоціями та емоціями інших.<br><br>
+                        <strong>Компоненти:</strong><br>
+                        • Самосвідомість<br>
+                        • Саморегуляція<br>
+                        • Соціальна свідомість<br>
+                        • Керування стосунками
+                    </div>
+                </div>
+                
+                <div class="qa-block">
+                    <strong><span class="number-badge">11</span>Як Ви розумієте поняття "українська компетентність"?</strong>
+                    <div class="answer">
+                        <strong>Українська компетентність</strong> - знання культури, історії, цінностей України та вміння їх реалізувати в діяльності.<br><br>
+                        <strong>Включає:</strong> історія, мова, звичаї, традиції, національні цінності
+                    </div>
+                </div>
+                
+                <div class="qa-block">
+                    <strong><span class="number-badge">12</span>Що таке стрес та його види?</strong>
+                    <div class="answer">
+                        <strong>Стрес</strong> - реакція організму на ситуацію, яка становить загрозу або вимагає адаптації.<br><br>
+                        <strong>Види стресу:</strong><br>
+                        • <strong>Позитивний (євстрес)</strong> - мотивує, активізує<br>
+                        • <strong>Негативний (дистрес)</strong> - послаблює, виснажує<br><br>
+                        <strong>У бойових умовах:</strong> боєвий стрес, посттравматичний стрес, виснаження
+                    </div>
+                </div>
+                
+                <div class="qa-block">
+                    <strong><span class="number-badge">13</span>Навіть в якої періодичності проводиться паркова-господарський день у військовій частині та його основна мета в системі поточної діяльності?</strong>
+                    <div class="answer">
+                        <strong>Парко-господарський день:</strong><br>
+                        📅 <strong>Періодичність:</strong> як правило, один раз на місяць (третій полудень)<br>
+                        🎯 <strong>Мета:</strong><br>
+                        • Прибирання території та приміщень<br>
+                        • Поточний ремонт техніки та озброєння<br>
+                        • Санітарна обробка<br>
+                        • Благоустрій території<br>
+                        • Розвиток дисципліни та організованості
+                    </div>
+                </div>
+                
+                <div class="qa-block">
+                    <strong><span class="number-badge">14</span>Прямим яких строку від дня, коли командирові (начальнику) стало про вчиненні військовослужбовцем правопорушення, на нього може бути накладене дисциплінарне стягнення?</strong>
+                    <div class="answer">
+                        <strong>Строк накладання дисциплінарного стягнення:</strong><br>
+                        ⏰ <strong>До 1 місяця</strong> від дня виявлення правопорушення<br><br>
+                        <strong>Винятки:</strong><br>
+                        • Якщо дисциплінарна справа перебуває у розслідуванні<br>
+                        • Якщо розглядається дисциплінарна комісія
+                    </div>
+                </div>
+                
+                <div class="qa-block">
+                    <strong><span class="number-badge">15</span>З якого місцеп проводиться розвідка місцевості?</strong>
+                    <div class="answer">
+                        <strong>Розвідка місцевості проводиться:</strong><br>
+                        📍 З позицій свого військового формування<br>
+                        📍 З передових позицій<br>
+                        📍 З висотних точок<br>
+                        📍 За допомогою дронів та розвідувальної техніки<br>
+                        📍 З полону противника (при можливості)<br><br>
+                        <strong>Мета:</strong> виявлення позицій противника, природних перешкод, найкращих шляхів просування
+                    </div>
+                </div>
+            </div>
+            
+            <!-- РОЗДІЛ 4 -->
+            <div id="section4" class="section">
+                <h2>📡 Розділ 4: Організація військового зв'язку</h2>
+                
+                <div class="qa-block">
+                    <strong><span class="number-badge">1</span>Що таке система зв'язку ЗС.</strong>
+                    <div class="answer">
+                        <strong>Система зв'язку ЗС</strong> - сукупність органів управління, засобів зв'язку та ліній (каналів) передачі інформації для управління військами.<br><br>
+                        <div class="diagram">
+                            <strong>Складові:</strong><br>
+                            → Органи управління (командування)<br>
+                            → Засоби передачі (радіо, кабель, супутник)<br>
+                            → Канали зв'язку (прямі, радіо, цифрові)<br>
+                            → Персонал операторів та техніків
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="qa-block">
+                    <strong><span class="number-badge">2</span>Вамоги до системи зв'язку.</strong>
+                    <div class="answer">
+                        <strong>Вимоги:</strong><br>
+                        ✓ <strong>Надійність</strong> - стійкість до перешкод та ураження<br>
+                        ✓ <strong>Безпека</strong> - захист від прослуховування<br>
+                        ✓ <strong>Своєчасність</strong> - передача без затримок<br>
+                        ✓ <strong>Забезпеченість</strong> - кількість каналів<br>
+                        ✓ <strong>Мобільність</strong> - можливість переміщення<br>
+                        ✓ <strong>Стійкість</strong> - функціонування при втратах
+                    </div>
+                </div>
+                
+                <div class="qa-block">
+                    <strong><span class="number-badge">3</span>За якими принципами здійснюється побудова системи зв'язку.</strong>
+                    <div class="answer">
+                        <strong>Принципи:</strong><br>
+                        1️⃣ <strong>Єдиної системи</strong> - єдина мережа для всіх видів зв'язку<br>
+                        2️⃣ <strong>Иєрархічності</strong> - зв'язок командування від вищого до нижчого<br>
+                        3️⃣ <strong>Комплексності</strong> - поєднання різних засобів<br>
+                        4️⃣ <strong>Захищеності</strong> - криптографія та кодування<br>
+                        5️⃣ <strong>Еластичності</strong> - адаптація до обстановки
+                    </div>
+                </div>
+                
+                <div class="qa-block">
+                    <strong><span class="number-badge">4</span>Складові системи управління зв'язком.</strong>
+                    <div class="answer">
+                        <div class="diagram">
+                            <strong>Складові:</strong><br>
+                            📋 <strong>Органи управління</strong> - штаби, команди<br>
+                            📱 <strong>Засоби передачі</strong> - радіостанції, комутатори<br>
+                            📶 <strong>Лінії зв'язку</strong> - кабель, радіо, волоконна оптика<br>
+                            👥 <strong>Персонал</strong> - операторы, техніки, командири
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="qa-block">
+                    <strong><span class="number-badge">5</span>Способи організації радіорелейного зв'язку.</strong>
+                    <div class="answer">
+                        <strong>Способи:</strong><br>
+                        🔗 <strong>Ланцюговий</strong> - послідовне з'єднання (А-В-С)<br>
+                        🕸️ <strong>Розгалужений</strong> - від центру в декілька напрямів<br>
+                        🔄 <strong>Кільцевий</strong> - замкнутий контур (резервування)<br>
+                        🌐 <strong>Мережевий</strong> - множинні з'єднання з надмірністю
+                    </div>
+                </div>
+                
+                <div class="qa-block">
+                    <strong><span class="number-badge">6</span>Способи організації радіозв'язку ЗС України.</strong>
+                    <div class="answer">
+                        <strong>Організація зв'язку:</strong><br>
+                        📻 <strong>Вертикальний</strong> - вверх до вищої команди<br>
+                        📻 <strong>Горизонтальний</strong> - між однорівневими командирами<br>
+                        📻 <strong>Мережевий</strong> - множинного доступу<br>
+                        📻 <strong>Багатоканальний</strong> - кілька каналів на одній частоті
+                    </div>
+                </div>
+                
+                <div class="qa-block">
+                    <strong><span class="number-badge">7</span>Способи організації радіозв'язку.</strong>
+                    <div class="answer">
+                        <strong>По способам передачи:</strong><br>
+                        • <strong>Симплекс</strong> - передача в одну сторону<br>
+                        • <strong>半дюплекс</strong> - передача по чергу<br>
+                        • <strong>Дюплекс</strong> - одночасна передача в обидві сторони<br><br>
+                        <strong>По організації:</strong><br>
+                        • <strong>Маршрутизація</strong> - вибір кращого маршруту<br>
+                        • <strong>Комутація</strong> - перенаправлення сигналу
+                    </div>
+                </div>
+                
+                <div class="qa-block">
+                    <strong><span class="number-badge">8</span>Які винаги висуваються до зв'язку.</strong>
+                    <div class="answer">
+                        <strong>Вимоги до зв'язку:</strong><br>
+                        ✅ <strong>Надійність</strong> - 99% готовності<br>
+                        ✅ <strong>Безпека</strong> - режим скритності (radio silence)<br>
+                        ✅ <strong>Пропускна здатність</strong> - кількість одночасних каналів<br>
+                        ✅ <strong>Вірогідність</strong> - помилки не більше 10^-5<br>
+                        ✅ <strong>Оперативність</strong> - затримка менше 1 секунди<br>
+                        ✅ <strong>Захищеність</strong> - від прослуховування та глушення
+                    </div>
+                </div>
+                
+                <div class="qa-block">
+                    <strong><span class="number-badge">9</span>Способи організації зв'язку рухомими засобами.</strong>
+                    <div class="answer">
+                        <strong>Мобільний зв'язок:</strong><br>
+                        🚗 <strong>Автомобільні станції</strong> - РСП на базі авто<br>
+                        🚁 <strong>Гелікоптерні станції</strong> - повітряне ретрансляюче<br>
+                        🛸 <strong>Дронові ретранслятори</strong> - безпілотниковий зв'язок<br>
+                        📱 <strong>Портативні радіостанції</strong> - індивідуальні комплекти<br>
+                        🛰️ <strong>Супутниковий зв'язок</strong> - глобальний охват
+                    </div>
+                </div>
+                
+                <div class="qa-block">
+                    <strong><span class="number-badge">10</span>Способи організації зв'язку проведеними засобами.</strong>
+                    <div class="answer">
+                        <strong>Кабельний зв'язок:</strong><br>
+                        🔌 <strong>Вугідний кабель</strong> - польової з'єднання<br>
+                        🔌 <strong>Оптоволоконний</strong> - високошвидкісний<br>
+                        🔌 <strong>Комутовані лінії</strong> - підземні сполучення<br>
+                        🔌 <strong>Польові АТС</strong> - комутаційні станції<br>
+                        <div class="key-info">Переважне для постійних позицій та технічних центрів</div>
+                    </div>
+                </div>
+                
+                <div class="qa-block">
+                    <strong><span class="number-badge">11</span>Визначення меліоринфортатора та порядок його роботи.</strong>
+                    <div class="answer">
+                        <strong>Меліоринфортатор</strong> - пристрій для підсилення та передачи сигналу на більшу дистанцію без спотворення.<br><br>
+                        <strong>Принцип роботи:</strong><br>
+                        1. Прийнятися сигнал на вхідній частоті<br>
+                        2. Підсилення та очищення<br>
+                        3. Передача на вихідній частоті<br>
+                        4. Повтор циклу для безперервного зв'язку
+                    </div>
+                </div>
+                
+                <div class="qa-block">
+                    <strong><span class="number-badge">12</span>Які засоби пропускать у діапазоні 136 - 174 МГц?</strong>
+                    <div class="answer">
+                        <strong>Діапазон 136-174 МГц (VHF):</strong><br>
+                        📻 Портативні радіостанції<br>
+                        📻 Автомобільні станції<br>
+                        📻 Стаціонарні станції<br>
+                        📻 Ретранслятори<br>
+                        📻 Аварійний зв'язок<br><br>
+                        <strong>Переваги:</strong> добрі навколишні умови, невелика дальність, стабільність
+                    </div>
+                </div>
+            </div>
+            
+            <!-- РОЗДІЛ 5 -->
+            <div id="section5" class="section">
+                <h2>🛰️ Розділ 5: Системи та комплекси військового зв'язку</h2>
+                
+                <div class="qa-block">
+                    <strong><span class="number-badge">1</span>Дайте визначення технології Ethernet.</strong>
+                    <div class="answer">
+                        <strong>Ethernet</strong> - технологія локальної мережі (LAN) для з'єднання комп'ютерів та пристроїв в одній мережі.<br><br>
+                        <strong>Характеристики:</strong><br>
+                        • <strong>Швидкість:</strong> 10 Mbps до 100 Gbps<br>
+                        • <strong>Принцип:</strong> CSMA/CD (прослуховування перед передачею)<br>
+                        • <strong>Кабель:</strong> Вита пара, коаксіал, волоконна оптика<br>
+                        • <strong>Стандарт:</strong> IEEE 802.3<br>
+                        • <strong>Застосування:</strong> офісні мережі, військові АС
+                    </div>
+                </div>
+                
+                <div class="qa-block">
+                    <strong><span class="number-badge">2</span>Назвіть частотний спектр УКХ.</strong>
+                    <div class="answer">
+                        <strong>УКХ (Ultra Short Wave - UHF):</strong><br>
+                        📊 <strong>Діапазон:</strong> 300 MHz - 3000 MHz (3 GHz)<br>
+                        📊 <strong>Поділ:</strong><br>
+                        • 300-1000 MHz - UHF (найбільш використовується)<br>
+                        • 1000-3000 MHz - SHF (надвисокі частоти)<br><br>
+                        <strong>У військовому зв'язку:</strong><br>
+                        • 400-470 MHz - стандартна військова комунікація<br>
+                        • 1200-2400 MHz - спеціальні засоби<br>
+                        • Переваги: короткі антени, вузький промінь, невелика дистанція
+                    </div>
+                </div>
+                
+                <div class="qa-block">
+                    <strong><span class="number-badge">3</span>Назвіть частотний спектр КХ.</strong>
+                    <div class="answer">
+                        <strong>КХ (High Frequency - HF):</strong><br>
+                        📊 <strong>Діапазон:</strong> 3 MHz - 30 MHz<br>
+                        📊 <strong>Характеристики:</strong><br>
+                        • Довга дистанція передачі (тисячі км)<br>
+                        • Відбиття від іоносфери<br>
+                        • Велика антена (10-20 м)<br>
+                        • Схильність до відбиття та затухання<br><br>
+                        <strong>Використання:</strong> дальня комунікація, радіомовлення, любительське радіо
+                    </div>
+                </div>
+                
+                <div class="qa-block">
+                    <strong><span class="number-badge">4</span>Як типи антен вам відомі, дайте їх коротку характеристику?</strong>
+                    <div class="answer">
+                        <div class="diagram">
+                            <strong>Типи антен:</strong><br>
+                            🎯 <strong>Змієвидна</strong> - простий дипіль, всенаправлена<br>
+                            🎯 <strong>Логопериодична</strong> - широкополосна, високий коефіцієнт спрямування<br>
+                            🎯 <strong>Параболічна</strong> - вузький промінь, далекодійна<br>
+                            🎯 <strong>Гелікальна</strong> - спіраль, циркулярна поляризація<br>
+                            🎯 <strong>Решітка антен</strong> - множини антен для підсилення<br>
+                            🎯 <strong>Мобільна</strong> - короткі автомобільні антени (0.5-2 м)
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="qa-block">
+                    <strong><span class="number-badge">5</span>Назвіть розширенку патч-корду типу "В".</strong>
+                    <div class="answer">
+                        <strong>Патч-корд тип "В" (Ethernet кабель):</strong><br>
+                        🔌 <strong>Вила:</strong> RJ-45<br>
+                        🔌 <strong>Довжина:</strong> стандартно 1м, 3м, 5м, 10м та більше<br>
+                        🔌 <strong>Порядок провідників:</strong> БІЛИЙ-КОРИЧН, КОРИЧН, БІЛИЙ-ЗЕЛЕН, СИНІЙ, БІЛИЙ-СИНІЙ, ЗЕЛЕН, БІЛИЙ-ПОМАРАНЧ, ПОМАРАНЧ<br>
+                        🔌 <strong>Максимальна довжина:</strong> 100м<br>
+                        🔌 <strong>Пропускна здатність:</strong> до 1Gbps для звичайного кабелю
+                    </div>
+                </div>
+                
+                <div class="qa-block">
+                    <strong><span class="number-badge">6</span>Назвіть призначення та гіпотеза складу обладнання комплексної апаратної зв'язку.</strong>
+                    <div class="answer">
+                        <strong>Комплексна апаратна зв'язку (КАЗ):</strong><br>
+                        🎯 <strong>Призначення:</strong> забезпечення управління військами через різні канали (радіо, кабель, супутник)<br><br>
+                        <strong>Склад:</strong><br>
+                        📦 Комутаційні станції (АТС)<br>
+                        📦 Радіостанції (передавачі/приймачі)<br>
+                        📦 Ретранслятори<br>
+                        📦 Антенні системи<br>
+                        📦 Комп'ютери управління<br>
+                        📦 Резервні джерела живлення
+                    </div>
+                </div>
+                
+                <div class="qa-block">
+                    <strong><span class="number-badge">7</span>Назвіть признаки та гіпотезний склад облаленяної апаратної зв'язку.</strong>
+                    <div class="answer">
+                        <strong>Облаленяна апаратна (польова):</strong><br>
+                        🏕️ <strong>Признаки:</strong><br>
+                        • Мобільність та простота<br>
+                        • Розгортання за 15-30 хвилин<br>
+                        • Живлення від автомобіля або генератора<br>
+                        • Захищеність від перешкод<br><br>
+                        <strong>Склад:</strong><br>
+                        • Портативні радіостанції (Р-166, Р-349)<br>
+                        • Антени на мачтах (5-10 м)<br>
+                        • Комутаційні пристрої<br>
+                        • Шифрування та захист
+                    </div>
+                </div>
+                
+                <div class="qa-block">
+                    <strong><span class="number-badge">8</span>Нанесіть основні вісі військового зв'язку та дайте їх коротку характеристику.</strong>
+                    <div class="answer">
+                        <div class="diagram">
+                            <strong>Вісі (Лінії) зв'язку:</strong><br>
+                            ⬆️ <strong>Вертикальна</strong> - від підпорядкованого до командира<br>
+                            ➡️ <strong>Горизонтальна</strong> - між однорівневими командирами<br>
+                            🔄 <strong>Оборотна</strong> - при необхідності в обід напрямків<br>
+                            🌐 <strong>Мережева</strong> - множинні користувачі у мережі<br>
+                            🔗 <strong>Комутована</strong> - через АТС по запиту
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="qa-block">
+                    <strong><span class="number-badge">9</span>Поясніть різницю між меліораціональним та вовлюючим.</strong>
+                    <div class="answer">
+                        <strong>Меліораціональний пристрій (Repeater):</strong><br>
+                        📡 Прийнімає слабкий сигнал<br>
+                        📡 Підсилює та перепередає<br>
+                        📡 Розширює дальність зв'язку<br>
+                        📡 Прямолінійна передача без обробки<br><br>
+                        <strong>Вовлюючий пристрій (Node):</strong><br>
+                        📡 Прийнімає сигнал<br>
+                        📡 Розшифровує та обробляє<br>
+                        📡 Здійснює маршрутизацію<br>
+                        📡 Може модифікувати сигнал<br>
+                        📡 Розумна передача через мережу
+                    </div>
+                </div>
+                
+                <div class="qa-block">
+                    <strong><span class="number-badge">10</span>Привести приклади впозначенням вузлових комутаціїних та маршрутизації та коммутатором.</strong>
+                    <div class="answer">
+                        <strong>Вузлові комутаціїні:</strong><br>
+                        📍 <strong>Приклад 1:</strong>军 радіоцентр - прийнімає від підрозділів, комутує на командування<br>
+                        📍 <strong>Приклад 2:</strong> Польова АТС - з'єднує до 100 абонентів<br><br>
+                        <strong>Маршрутизація:</strong><br>
+                        🛣️ Вибір кращого маршруту через кілька вузлів<br>
+                        🛣️ Динамічна адаптація при пошкодженні каналів<br><br>
+                        <strong>Коммутатор (Router/Switch):</strong><br>
+                        🔀 Аналізує адреси пакетів<br>
+                        🔀 Спрямовує трафік по оптимальному маршруту<br>
+                        🔀 Дозволяє паралельну передачу
+                    </div>
+                </div>
+                
+                <div class="qa-block">
+                    <strong><span class="number-badge">11</span>Принципи меліоринфортатора та порядок його роботи.</strong>
+                    <div class="answer">
+                        <strong>Принципи роботи меліоринфортатора:</strong><br>
+                        1️⃣ <strong>Прийом</strong> - антена ловить слабкий сигнал<br>
+                        2️⃣ <strong>Фільтрація</strong> - видалення шумів та перешкод<br>
+                        3️⃣ <strong>Підсилення</strong> - збільшення рівня сигналу (20-40 дБ)<br>
+                        4️⃣ <strong>Переведення</strong> - переведення на вихідну частоту (якщо потрібно)<br>
+                        5️⃣ <strong>Передача</strong> - вихідна антена передає посилений сигнал
+                    </div>
+                </div>
+                
+                <div class="qa-block">
+                    <strong><span class="number-badge">12</span>Які засоби пропускать у діапазоні 136 - 174 МГц?</strong>
+                    <div class="answer">
+                        <strong>Діапазон 136-174 МГц (VHF - Very High Frequency):</strong><br>
+                        📻 <strong>Портативні радіостанції</strong><br>
+                        • Р-159, Р-166, Р-173 (Украї на)<br>
+                        • Motorola, Kenwood, ICOM (міжнародні)<br><br>
+                        📻 <strong>Автомобільні станції</strong><br>
+                        • РСП, Р-183<br><br>
+                        📻 <strong>Стаціонарні станції та ретранслятори</strong><br>
+                        📻 <strong>Аварійний зв'язок</strong><br><br>
+                        <strong>Переваги діапазону:</strong><br>
+                        ✓ Пряма видимість до 20-30 км<br>
+                        ✓ Невелика антена (0.5-2 м)<br>
+                        ✓ Стабільна передача
+                    </div>
+                </div>
+                
+                <div class="qa-block">
+                    <strong><span class="number-badge">13</span>Назвіть основні засоби сумарного, які використовуються у УСУ, дайте їх коротку характеристику.</strong>
+                    <div class="answer">
+                        <strong>Основні засоби УСУ (Управління та зв'язку):</strong><br><br>
+                        📱 <strong>Портативні радіостанції (Р-166)</strong><br>
+                        • Частота: 30-88 МГц або 136-174 МГц<br>
+                        • Потужність: 5-10 Вт<br>
+                        • Дальність: 5-15 км<br><br>
+                        📱 <strong>Автомобільні станції (Р-183)</strong><br>
+                        • Потужність: 20-50 Вт<br>
+                        • Дальність: 20-50 км<br><br>
+                        📱 <strong>Стаціонарні передавачі</strong><br>
+                        • Потужність: 100-500 Вт<br>
+                        • Дальність: 50-200 км
+                    </div>
+                </div>
+                
+                <div class="qa-block">
+                    <strong><span class="number-badge">14</span>Назвіть основні засоби радіозв'язку, які використовуються у УСУ, дайте їх коротку характеристику.</strong>
+                    <div class="answer">
+                        <strong>Основні засоби радіозв'язку:</strong><br><br>
+                        📡 <strong>Радіостанція Р-166</strong><br>
+                        • Переносна, 5-10 Вт<br>
+                        • Одиниця: один командир + оператор<br><br>
+                        📡 <strong>Радіостанція Р-183</strong><br>
+                        • На автомобіл, 20-50 Вт<br>
+                        • Команді: батальйон<br><br>
+                        📡 <strong>Мобільні ретранслятори</strong><br>
+                        • На гелікоптері або дроні<br>
+                        • Розширюють дальність<br><br>
+                        📡 <strong>Супутниковий зв'язок</strong><br>
+                        • Глобальна дальність<br>
+                        • VSAT, Iridium системи
+                    </div>
+                </div>
+                
+                <div class="qa-block">
+                    <strong><span class="number-badge">15</span>Назвіть вієвні прозорості, що застосовуються у волоконному оптичному та фізичній аметі даного терміну.</strong>
+                    <div class="answer">
+                        <strong>Волоконна оптика у військовому зв'язку:</strong><br><br>
+                        🔬 <strong>Вид волокна:</strong><br>
+                        • Одномодове (Single Mode) - дальність до 100 км<br>
+                        • Багатомодове (Multi Mode) - дальність до 2 км<br><br>
+                        🔬 <strong>Переваги:</strong><br>
+                        ✓ Імунітет до електромагнітних перешкод<br>
+                        ✓ Невелика вага та розмір<br>
+                        ✓ Висока пропускна здатність (Gbps)<br>
+                        ✓ Скритність передачи (не радіує)<br><br>
+                        🔬 <strong>Недоліки:</strong><br>
+                        ✗ Складність розгортання<br>
+                        ✗ Уразливість до розривів кабелю<br>
+                        ✗ Дорогі пристрої кінцевого обладнання
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>📱 Навчальний матеріал для підготовки на військову співбесіду</p>
+            <p style="font-size: 0.9em; margin-top: 10px;">Останнє оновлення: грудень 2024</p>
+        </footer>
+    </div>
+    
+    <script>
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Remove active class from all buttons
+            const buttons = document.querySelectorAll('nav button');
+            buttons.forEach(button => {
+                button.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+        
+        // Add click handlers to toggle answers
+        document.addEventListener('DOMContentLoaded', function() {
+            const qaBlocks = document.querySelectorAll('.qa-block strong');
+            qaBlocks.forEach(strong => {
+                strong.addEventListener('click', function() {
+                    const answer = this.nextElementSibling;
+                    if (answer && answer.classList.contains('answer')) {
+                        answer.classList.toggle('show');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

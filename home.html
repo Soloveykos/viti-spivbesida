@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Підготовка до Військової Співбесіди - Головна</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            background: white;
+            border-radius: 15px;
+            padding: 50px 20px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+        
+        header h1 {
+            color: #667eea;
+            font-size: 3em;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        header .subtitle {
+            color: #666;
+            font-size: 1.3em;
+            margin-bottom: 20px;
+        }
+        
+        header .description {
+            color: #999;
+            font-size: 1.1em;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+        }
+        
+        .card-icon {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+            font-size: 3em;
+        }
+        
+        .card-content {
+            padding: 25px;
+        }
+        
+        .card-content h2 {
+            color: #667eea;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+        
+        .card-content p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        .card-features {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .card-features li {
+            padding-left: 25px;
+            position: relative;
+            margin-bottom: 8px;
+            color: #666;
+            font-size: 0.95em;
+        }
+        
+        .card-features li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 10px;
+            transition: all 0.3s;
+        }
+        
+        .cta-button:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .info-section {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+        
+        .info-section h2 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 25px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 15px;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .info-item {
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .info-item h3 {
+            color: #764ba2;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        
+        .info-item p {
+            color: #666;
+            font-size: 0.95em;
+        }
+        
+        footer {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            color: #666;
+        }
+        
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+            
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎖️ Військова Співбесіда</h1>
+            <div class="subtitle">Повна підготовка до L-1A та L-1B курсів</div>
+            <div class="description">
+                Комплексний навчальний комплекс з усіма розділами тактичної, бойової та гуманітарної підготовки з правильними, лаконічними відповідями для усної співбесіди.
+            </div>
+        </header>
+        
+        <div class="cards-grid">
+            <!-- Карта 1: Основні Відповіді -->
+            <a href="index.html" class="card">
+                <div class="card-icon">📚</div>
+                <div class="card-content">
+                    <h2>Основні Відповіді</h2>
+                    <p>Структуровані питання та короткі лаконічні відповіді на всі розділи подільоні по темам.</p>
+                    <ul class="card-features">
+                        <li>Розділ 1: Тактична підготовка</li>
+                        <li>Розділ 2: Бойове забезпечення</li>
+                        <li>Розділ 3: Гуманітарне забезпечення</li>
+                        <li>Розділ 4: Організація зв'язку</li>
+                        <li>Розділ 5: Системи зв'язку</li>
+                    </ul>
+                    <span class="cta-button">Вивчати →</span>
+                </div>
+            </a>
+            
+            <!-- Карта 2: Схеми та Діаграми -->
+            <a href="schemas.html" class="card">
+                <div class="card-icon">📊</div>
+                <div class="card-content">
+                    <h2>Схеми & Діаграми</h2>
+                    <p>Наочні схеми, діаграми та таблиці для швидкого розуміння складних структур та процесів.</p>
+                    <ul class="card-features">
+                        <li>Структура ЗС України</li>
+                        <li>Порядок розбирання зброї</li>
+                        <li>Система зв'язку</li>
+                        <li>Типи антен</li>
+                        <li>Частотні діапазони</li>
+                    </ul>
+                    <span class="cta-button">Переглянути →</span>
+                </div>
+            </a>
+            
+            <!-- Карта 3: Шпаргалка -->
+            <a href="cheatsheet.html" class="card">
+                <div class="card-icon">⚡</div>
+                <div class="card-content">
+                    <h2>Швидка Шпаргалка</h2>
+                    <p>Ключові факти, абревіатури, глосарій та поради для швидкого запам'ятовування перед співбесідою.</p>
+                    <ul class="card-features">
+                        <li>ТТХ зброї</li>
+                        <li>Абревіатури & терміни</li>
+                        <li>Лідерство & мотивація</li>
+                        <li>Перша допомога</li>
+                        <li>Поради для запам'ятовування</li>
+                    </ul>
+                    <span class="cta-button">Прочитати →</span>
+                </div>
+            </a>
+            
+            <!-- Карта 4: Інтерактивний Тест -->
+            <a href="quiz.html" class="card">
+                <div class="card-icon">📋</div>
+                <div class="card-content">
+                    <h2>Інтерактивний Тест</h2>
+                    <p>Перевірте свої знання з інтерактивним тестом із 10 запитань різної складності. Отримайте оцінку та аналіз.</p>
+                    <ul class="card-features">
+                        <li>10 запитань</li>
+                        <li>Миттєва перевірка</li>
+                        <li>Розгорнутий результат</li>
+                        <li>Рекомендації</li>
+                        <li>Можливість повтору</li>
+                    </ul>
+                    <span class="cta-button">Почати тест →</span>
+                </div>
+            </a>
+        </div>
+        
+        <!-- Розділи -->
+        <div class="info-section">
+            <h2>📖 Розділи Навчання</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <h3>🎯 Розділ 1</h3>
+                    <p><strong>Тактична та вогнева підготовка</strong> - ТТХ зброї, будова, розбирання, балістика</p>
+                </div>
+                
+                <div class="info-item">
+                    <h3>⚔️ Розділ 2</h3>
+                    <p><strong>Бойове забезпечення</strong> - міни, інженерне забезпечення, хімічна загроза, ядерний вибух</p>
+                </div>
+                
+                <div class="info-item">
+                    <h3>🕊️ Розділ 3</h3>
+                    <p><strong>Військово-гуманітарне забезпечення</strong> - лідерство, мотивація, конфлікти, МГП</p>
+                </div>
+                
+                <div class="info-item">
+                    <h3>📡 Розділ 4</h3>
+                    <p><strong>Організація військового зв'язку</strong> - система, принципи, способи організації</p>
+                </div>
+                
+                <div class="info-item">
+                    <h3>🛰️ Розділ 5</h3>
+                    <p><strong>Системи та комплекси зв'язку</strong> - Ethernet, частотні діапазони, антени, засоби</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Поради -->
+        <div class="info-section">
+            <h2>💡 Поради для Успіху</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <h3>📚 Вивчайте Систематично</h3>
+                    <p>Почніть з розділу 1 и просуватися послідовно. Не кидайте розділ, поки не розумієте всі питання.</p>
+                </div>
+                
+                <div class="info-item">
+                    <h3>✍️ Малюйте Схеми</h3>
+                    <p>Використовуйте схеми на сторінці та малюйте їх на папері. Це допоможе краще запам'ятати.</p>
+                </div>
+                
+                <div class="info-item">
+                    <h3>🗣️ Вимовляйте Вголос</h3>
+                    <p>Прочитайте відповідь вголос 2-3 рази. Слухаючи себе, краще запам'ятовуєте.</p>
+                </div>
+                
+                <div class="info-item">
+                    <h3>👥 Практикуйте з Колегами</h3>
+                    <p>Задавайте один одному запитання. Це наче справжня співбесіда та виявляє прогалини.</p>
+                </div>
+                
+                <div class="info-item">
+                    <h3>📱 Використовуйте Флешкарти</h3>
+                    <p>Виріжте карточки з запитаннями та відповідями. Носіть з собою та вивчайте скрізь.</p>
+                </div>
+                
+                <div class="info-item">
+                    <h3>🧪 Тестуйте Себе</h3>
+                    <p>Регулярно проходьте інтерактивний тест, щоб оцінити прогрес и виявити слабкі місця.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- На Співбесіді -->
+        <div class="info-section">
+            <h2>🎖️ Як Готуватися до Співбесіди</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <h3>✓ День Перед Співбесідою</h3>
+                    <p>Прочитайте всі розділи ще раз. Не вчіть все нове, що не знали, - це створить паніку.</p>
+                </div>
+                
+                <div class="info-item">
+                    <h3>✓ На Співбесіді</h3>
+                    <p>Слухайте запитання уважно. Відповідайте впевнено. Якщо не знаєте - скажіть "не знаю".</p>
+                </div>
+                
+                <div class="info-item">
+                    <h3>✓ Мовлення</h3>
+                    <p>Говоріть чітко і впевнено. Не поспішайте. Почніть з основного, потім додайте деталі.</p>
+                </div>
+                
+                <div class="info-item">
+                    <h3>✓ Поведінка</h3>
+                    <p>Поводьтеся природно і спокійно. Не нервуйте - інтерв'юери це видять і розуміють.</p>
+                </div>
+                
+                <div class="info-item">
+                    <h3>✓ Час на Роздуми</h3>
+                    <p>Якщо не знаєте відповідь одразу, візьміть паузу. Дихніть глибоко та подумайте. Це нормально.</p>
+                </div>
+                
+                <div class="info-item">
+                    <h3>✓ Позитив</h3>
+                    <p>Пам'ятайте - ви готові! Ви вивчили матеріал, тепер просто покажіть свої знання!</p>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <h2 style="color: #667eea; margin-bottom: 20px;">📱 Як Використовувати Матеріали</h2>
+            <p>Матеріали розроблені для підготовки до усної співбесіди на L-1A та L-1B курсах.</p>
+            <p style="margin-top: 15px;">
+                <strong>Оптимальна послідовність:</strong> Читайте основні відповіді → Вивчайте схеми → Прочитайте шпаргалку → Проходьте тест → Повторюйте з колегами
+            </p>
+            <p style="margin-top: 20px; font-size: 0.9em; color: #999;">
+                💪 Успіхів на військовій службі! 🇺🇦
+            </p>
+        </footer>
+    </div>
+</body>
+</html>

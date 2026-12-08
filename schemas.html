@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Схеми та Діаграми - Військова Співбесіда</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            background: white;
+            border-radius: 10px;
+            padding: 40px 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+        
+        header h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            color: #666;
+            font-size: 1.1em;
+        }
+        
+        .scheme-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .scheme-card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+        }
+        
+        .scheme-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(0,0,0,0.4);
+        }
+        
+        .scheme-card h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        .diagram-box {
+            background: #f8f9fa;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            overflow-x: auto;
+        }
+        
+        .svg-container {
+            background: #f8f9fa;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+            text-align: center;
+        }
+        
+        .key-info {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: white;
+        }
+        
+        .table th {
+            background: #667eea;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: bold;
+        }
+        
+        .table td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .table tr:hover {
+            background: #f8f9fa;
+        }
+        
+        footer {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            margin-top: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            color: #666;
+        }
+        
+        @media (max-width: 768px) {
+            .scheme-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            header h1 {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Схеми та Діаграми</h1>
+            <p>Навчальні матеріали для підготовки до військової співбесіди</p>
+        </header>
+        
+        <div class="scheme-grid">
+            <!-- Схема 1: Структура ЗС України -->
+            <div class="scheme-card">
+                <h2>🎖️ Структура Збройних Сил України</h2>
+                <div class="diagram-box">
+<pre>
+┌─────────────────────────────────────────┐
+│   ПРЕЗИДЕНТ УКРАЇ НИ                    │
+│   (Верховний Головнокомандувач)         │
+└──────────────────┬──────────────────────┘
+                   │
+        ┌──────────┼──────────┬────────────────┐
+        │          │          │                │
+    ┌───▼──┐  ┌───▼──┐  ┌──▼──┐        ┌────▼─────┐
+    │ СВ  │  │ ВМС  │  │ ВПС │        │НГ Україні│
+    └─────┘  └──────┘  └─────┘        └──────────┘
+       │
+    Оперативні
+    Командування
+       │
+    Бригади
+       │
+    Батальйони
+       │
+    Роти
+       │
+    Відділення
+</pre>
+                </div>
+                <div class="key-info">
+                    <strong>СВ</strong> - Сухопутні Війська (найбільші сили)<br>
+                    <strong>ВМС</strong> - Військово-Морські Сили<br>
+                    <strong>ВПС</strong> - Військово-Повітряні Сили
+                </div>
+            </div>
+            
+            <!-- Схема 2: Розбирання ПМ -->
+            <div class="scheme-card">
+                <h2>🔫 Порядок розбирання пістолета ПМ</h2>
+                <div class="diagram-box">
+<pre>
+1️⃣ ПЕРЕВІРКА → Вийняти магазин, 
+              перевірити наявність боєвих
+              
+2️⃣ ЗАТВОР → Відтягти затвір назад
+            і утримувати
+            
+3️⃣ ПРУЖИНА → Витягти пружину затвора
+              та буфер
+              
+4️⃣ СТВІЛ → Витягти ствіл та ствольну
+           коробку
+           
+5️⃣ КУРОК → Витягти курок
+           та спусковий механізм
+           
+6️⃣ ГОТОВО до чищення
+</pre>
+                </div>
+                <div class="key-info">
+                    ⚠️ <strong>ПРАВИЛО!</strong> Перевірити наявність боєприпасів ДО розбирання!
+                </div>
+            </div>
+            
+            <!-- Схема 3: Система зв'язку -->
+            <div class="scheme-card">
+                <h2>📡 Структура системи зв'язку ЗС</h2>
+                <div class="diagram-box">
+<pre>
+        ┌─────────────────────┐
+        │  Органи управління  │
+        │   (Командування)    │
+        └─────────┬───────────┘
+                  │
+         ┌────────┼────────┐
+         │        │        │
+    ┌────▼──┐ ┌──▼───┐ ┌──▼─────┐
+    │Радіо  │ │Кабель│ │Супутник│
+    └────┬──┘ └──┬───┘ └──┬─────┘
+         │       │        │
+    ┌────▼───────▼────────▼─────┐
+    │  Лінії (Канали) передачі   │
+    │  Вертикальна, Горизонтальна│
+    │  Мережева, Комутована      │
+    └────────┬───────────────────┘
+             │
+      ┌──────▼──────┐
+      │   Абонентів │
+      │   (Військо) │
+      └─────────────┘
+</pre>
+                </div>
+            </div>
+            
+            <!-- Схема 4: Типи антен -->
+            <div class="scheme-card">
+                <h2>📶 Типи антен у військовому зв'язку</h2>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Тип антени</th>
+                            <th>Переваги</th>
+                            <th>Недоліки</th>
+                            <th>Застосування</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Змієвидна</strong></td>
+                            <td>Проста, компактна</td>
+                            <td>Невисокий коефіцієнт</td>
+                            <td>Портативні станції</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Параболічна</strong></td>
+                            <td>Вузький промінь</td>
+                            <td>Велика розмірність</td>
+                            <td>Дальні комунікації</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Логопериодична</strong></td>
+                            <td>Широкополосна</td>
+                            <td>Складна конструкція</td>
+                            <td>РСЗ, ретранслятори</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Мобільна</strong></td>
+                            <td>На автомобіль</td>
+                            <td>Невелика дальність</td>
+                            <td>Польові операції</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Схема 5: Частотні діапазони -->
+            <div class="scheme-card">
+                <h2>📊 Частотні діапазони радіозв'язку</h2>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Діапазон</th>
+                            <th>Частота</th>
+                            <th>Дальність</th>
+                            <th>Програма</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>КХ</strong></td>
+                            <td>3-30 МГц</td>
+                            <td>Тисячі км</td>
+                            <td>Дальні комунікації</td>
+                        </tr>
+                        <tr>
+                            <td><strong>УКХ (VHF)</strong></td>
+                            <td>136-174 МГц</td>
+                            <td>20-30 км</td>
+                            <td>Польові операції</td>
+                        </tr>
+                        <tr>
+                            <td><strong>УКХ (UHF)</strong></td>
+                            <td>400-470 МГц</td>
+                            <td>10-15 км</td>
+                            <td>Портативні станції</td>
+                        </tr>
+                        <tr>
+                            <td><strong>СВЧ</strong></td>
+                            <td>1-30 ГГц</td>
+                            <td>Мікрохвильовий зв'язок</td>
+                            <td>Супутниковий, РСЗ</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Схема 6: Фактори ядерного вибуху -->
+            <div class="scheme-card">
+                <h2>☢️ Фактори ураження ядерного вибуху</h2>
+                <div class="diagram-box">
+<pre>
+        ЯДЕРНИЙ ВИБУХ
+              │
+    ┌─────────┼─────────┬────────────┬──────────┐
+    │         │         │            │          │
+  💥 1️⃣    ⚡ 2️⃣    🔥 3️⃣       🌍 4️⃣      📡 5️⃣
+Ударна   Теплове  Проникаюча  Залишкова  Електро-
+хвиля   випромі  радіація   радіація   магнітний
+        ювання                          імпульс
+
+Вплив:    Тиск,    Опіки,     Опромі-    Забру-     Вихід
+         рух     ураження   ненність   днення     з ладу
+        повітря  органів               грунту     техніки
+</pre>
+                </div>
+            </div>
+            
+            <!-- Схема 7: Типи мін -->
+            <div class="scheme-card">
+                <h2>💣 Класифікація мін</h2>
+                <div class="diagram-box">
+<pre>
+                    МІНИ
+                     │
+        ┌────────────┼────────────┐
+        │            │            │
+   ПРОТИТАНКОВІ  ПРОТИПЕРС.  СПЕЦІАЛЬНІ
+        │            │            │
+     ПТМ-1,3,4   Натискні      Бетонні
+        │        Щокові        Дистанц.
+   Вибух під    Дистанц.      Газові
+   танком      Порційні        Химічні
+        │            │
+      Маса:        Маса:
+      10 кг      1-3 кг
+      
+   Радіус 2 км  Радіус 10м
+</pre>
+                </div>
+            </div>
+            
+            <!-- Схема 8: Лідерські компетентності -->
+            <div class="scheme-card">
+                <h2>👥 Лідерські компетентності командира</h2>
+                <div class="diagram-box">
+<pre>
+            КОМАНДИР (ЛІДЕР)
+                   │
+        ┌──────────┼──────────┬───────────┐
+        │          │          │           │
+   КОМПЕТЕНТ  МОТИВАЦІЯ  ВИХОВАННЯ  КОНТРОЛЬ
+        │          │          │           │
+   • Знання    • Мета      • Дисцип    • План
+   • Вміння    • Мотив     • Традиції  • Контроль
+   • Досвід    • Норми     • Цінності  • Звіти
+   • Авторитет • Преміння  • Дух       • Коригування
+</pre>
+                </div>
+                <div class="key-info">
+                    <strong>Відмінність:</strong> Менеджер = контролює | Лідер = вдохновляє!
+                </div>
+            </div>
+            
+            <!-- Схема 9: Перша допомога -->
+            <div class="scheme-card">
+                <h2>🩹 Алгоритм накладання турніке</h2>
+                <div class="diagram-box">
+<pre>
+АРТЕРІАЛЬНА КРОВОТЕЧА?
+       │
+       ├─ ДА → Критична? → ДА → ТУРНІКЕ!
+       │                        │
+       └─ НІ → Венозна → Пов'язка
+                              │
+                        ┌─────┴─────┐
+                        │           │
+                   РОЗМІСТИТИ   ЗАТЯГТИ
+                        │           │
+                   5-7см вище    До зупин
+                   рани           кровотечі
+                        │           │
+                   ПОЗНАЧИТИ      КОНТРОЛЬ
+                   час на         пульсу
+                   турніке        дистально
+                        │           │
+              Максимум: 2 години
+              
+   При довшому часі → НЕКРОЗ ТКАНИН!
+</pre>
+                </div>
+            </div>
+            
+            <!-- Схема 10: Система управління -->
+            <div class="scheme-card">
+                <h2>⚖️ Система управління та лідерства</h2>
+                <div class="diagram-box">
+<pre>
+        КОМАНДИР
+           │
+    ┌──────┼──────┐
+    │      │      │
+   ПЛАН КОНТРОЛЬ МОТИВАЦІЯ
+    │      │      │
+    ├─→ ВИКОНАННЯ ←─┤
+         │
+      РЕЗУЛЬТАТ
+         │
+    ┌────┴─────┐
+    │          │
+  УСПІХ?    НІ?
+    │          │
+   ДА      Коригування
+           │
+        ПОВТОР
+</pre>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p><strong>💡 Поради для запам'ятовування:</strong></p>
+            <p>✓ Вивчайте схеми, малюйте їх на папері</p>
+            <p>✓ Вимовляйте вголос структуру та послідовність</p>
+            <p>✓ Практикуйте розбирання та складання зброї</p>
+            <p>✓ Відповідайте на запитання в присутності колег</p>
+            <p style="margin-top: 20px; font-size: 0.9em;">Успіху на співбесіді! 🎖️</p>
+        </footer>
+    </div>
+</body>
+</html>

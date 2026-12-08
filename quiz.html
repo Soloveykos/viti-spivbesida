@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Інтерактивний Тест - Військова Співбесіда</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .start-screen {
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .start-screen h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+        
+        .start-screen p {
+            margin: 15px 0;
+            font-size: 1.1em;
+            color: #666;
+        }
+        
+        .start-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 30px;
+        }
+        
+        .start-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+        
+        .quiz-screen {
+            display: none;
+        }
+        
+        .quiz-screen.active {
+            display: block;
+        }
+        
+        .quiz-header {
+            margin-bottom: 30px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 20px;
+        }
+        
+        .quiz-header h2 {
+            color: #667eea;
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+        
+        .progress-bar {
+            background: #e0e0e0;
+            border-radius: 10px;
+            height: 10px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+        
+        .progress-fill {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 100%;
+            transition: width 0.3s;
+        }
+        
+        .question-box {
+            background: #f8f9fa;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+        
+        .question-box h3 {
+            color: #764ba2;
+            margin-bottom: 20px;
+            font-size: 1.3em;
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .option {
+            background: white;
+            border: 2px solid #ddd;
+            padding: 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+        }
+        
+        .option:hover {
+            border-color: #667eea;
+            background: #f8f9fa;
+        }
+        
+        .option input[type="radio"] {
+            margin-right: 15px;
+            cursor: pointer;
+            width: 20px;
+            height: 20px;
+        }
+        
+        .option.correct {
+            border-color: #28a745;
+            background: #d4edda;
+        }
+        
+        .option.incorrect {
+            border-color: #dc3545;
+            background: #f8d7da;
+        }
+        
+        .option.disabled {
+            pointer-events: none;
+            opacity: 0.6;
+        }
+        
+        .buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        
+        button {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-submit {
+            background: #667eea;
+            color: white;
+        }
+        
+        .btn-submit:hover {
+            background: #764ba2;
+        }
+        
+        .btn-next {
+            background: #28a745;
+            color: white;
+        }
+        
+        .btn-next:hover {
+            background: #218838;
+        }
+        
+        .results-screen {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .results-screen.active {
+            display: block;
+        }
+        
+        .score {
+            font-size: 3em;
+            color: #667eea;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+        
+        .score-message {
+            font-size: 1.3em;
+            color: #666;
+            margin: 20px 0;
+        }
+        
+        .score-details {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+            text-align: left;
+        }
+        
+        .score-details p {
+            margin: 10px 0;
+        }
+        
+        .restart-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            margin-top: 20px;
+        }
+        
+        .restart-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+        
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .buttons {
+                flex-direction: column;
+            }
+            
+            .score {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📋 Інтерактивний Тест</h1>
+            <p>Перевірте свої знання перед співбесідою</p>
+        </header>
+        
+        <div class="content">
+            <!-- START SCREEN -->
+            <div class="start-screen" id="startScreen">
+                <h2>Добро пожалувати на тест!</h2>
+                <p>Цей тест допоможе вам перевірити знання перед військовою співбесідою.</p>
+                <p><strong>Правила:</strong></p>
+                <ul style="text-align: left; display: inline-block; margin: 20px 0;">
+                    <li>✓ Всього 10 запитань</li>
+                    <li>✓ Одна правильна відповідь на запитання</li>
+                    <li>✓ Час вміст обмежений</li>
+                    <li>✓ Результат показується в кінці</li>
+                </ul>
+                <button class="start-btn" onclick="startQuiz()">Почати Тест →</button>
+            </div>
+            
+            <!-- QUIZ SCREEN -->
+            <div class="quiz-screen" id="quizScreen">
+                <div class="quiz-header">
+                    <h2>Запитання <span id="currentQuestion">1</span> з 10</h2>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill" style="width: 10%;"></div>
+                    </div>
+                </div>
+                
+                <div class="question-box">
+                    <h3 id="questionText">Запитання буде тут...</h3>
+                    <div class="options" id="optionsContainer"></div>
+                </div>
+                
+                <div class="buttons">
+                    <button class="btn-submit" id="submitBtn" onclick="checkAnswer()">Перевірити</button>
+                    <button class="btn-next" id="nextBtn" onclick="nextQuestion()" style="display: none;">Далі →</button>
+                </div>
+            </div>
+            
+            <!-- RESULTS SCREEN -->
+            <div class="results-screen" id="resultsScreen">
+                <h2>🎉 Результати Тесту</h2>
+                <div class="score" id="scoreDisplay">0/10</div>
+                <div class="score-message" id="scoreMessage">Результат буде тут...</div>
+                
+                <div class="score-details">
+                    <p><strong>Аналіз результатів:</strong></p>
+                    <p id="scoreAnalysis">Аналіз буде тут...</p>
+                </div>
+                
+                <button class="restart-btn" onclick="restartQuiz()">Почати Знову</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const questions = [
+            {
+                question: "Який калібр пістолета Макарова (ПМ)?",
+                options: [
+                    { text: "9×18 мм", correct: true },
+                    { text: "9×19 мм", correct: false },
+                    { text: "7.62×25 мм", correct: false },
+                    { text: "10×25 мм", correct: false }
+                ]
+            },
+            {
+                question: "Скільки набоїв в магазині АК-74?",
+                options: [
+                    { text: "20 набоїв", correct: false },
+                    { text: "25 набоїв", correct: false },
+                    { text: "30 набоїв", correct: true },
+                    { text: "40 набоїв", correct: false }
+                ]
+            },
+            {
+                question: "Якого максимально часу можна носити турніке?",
+                options: [
+                    { text: "30 хвилин", correct: false },
+                    { text: "1 година", correct: false },
+                    { text: "2 години", correct: true },
+                    { text: "3 години", correct: false }
+                ]
+            },
+            {
+                question: "Якого типи Збройних Сил України існують?",
+                options: [
+                    { text: "2 типи", correct: false },
+                    { text: "3 типи", correct: true },
+                    { text: "4 типи", correct: false },
+                    { text: "5 типів", correct: false }
+                ]
+            },
+            {
+                question: "Якого класифікація мін за типом дії?",
+                options: [
+                    { text: "Портативні та автомобільні", correct: false },
+                    { text: "Протитанкові та протиперсональні", correct: true },
+                    { text: "Великі та малі", correct: false },
+                    { text: "Радянські та західні", correct: false }
+                ]
+            },
+            {
+                question: "В якому діапазоні частот працює УКХ?",
+                options: [
+                    { text: "3-30 МГц", correct: false },
+                    { text: "136-174 МГц", correct: true },
+                    { text: "400-470 МГц", correct: false },
+                    { text: "1-10 ГГц", correct: false }
+                ]
+            },
+            {
+                question: "Якого основних факторів ядерного вибуху?",
+                options: [
+                    { text: "2 фактори", correct: false },
+                    { text: "3 фактори", correct: false },
+                    { text: "4 фактори", correct: false },
+                    { text: "5 факторів", correct: true }
+                ]
+            },
+            {
+                question: "Якого рівня в теорії мотивації Маслоу переважає?",
+                options: [
+                    { text: "Соціальні потреби", correct: false },
+                    { text: "Потреби в безпеці", correct: false },
+                    { text: "Самоактуалізація", correct: false },
+                    { text: "Це залежить від контексту", correct: true }
+                ]
+            },
+            {
+                question: "Скільки осіб екіпажу + десанту у БМП-2?",
+                options: [
+                    { text: "2 + 5", correct: false },
+                    { text: "3 + 7", correct: true },
+                    { text: "4 + 8", correct: false },
+                    { text: "3 + 10", correct: false }
+                ]
+            },
+            {
+                question: "Якого основних видів конфліктів за класифікацією?",
+                options: [
+                    { text: "2 типи", correct: false },
+                    { text: "3 типи", correct: false },
+                    { text: "4 типи", correct: false },
+                    { text: "5 типів", correct: true }
+                ]
+            }
+        ];
+        
+        let currentQuestion = 0;
+        let score = 0;
+        let selectedAnswer = null;
+        let answered = false;
+        
+        function startQuiz() {
+            document.getElementById('startScreen').style.display = 'none';
+            document.getElementById('quizScreen').classList.add('active');
+            loadQuestion();
+        }
+        
+        function loadQuestion() {
+            const q = questions[currentQuestion];
+            document.getElementById('questionText').textContent = q.question;
+            document.getElementById('currentQuestion').textContent = currentQuestion + 1;
+            
+            const optionsHtml = q.options.map((opt, idx) => `
+                <label class="option">
+                    <input type="radio" name="answer" value="${idx}" onchange="selectAnswer(${idx})">
+                    ${opt.text}
+                </label>
+            `).join('');
+            
+            document.getElementById('optionsContainer').innerHTML = optionsHtml;
+            document.getElementById('submitBtn').style.display = 'block';
+            document.getElementById('nextBtn').style.display = 'none';
+            
+            // Update progress
+            const progress = ((currentQuestion + 1) / 10) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+            
+            selectedAnswer = null;
+            answered = false;
+        }
+        
+        function selectAnswer(idx) {
+            selectedAnswer = idx;
+        }
+        
+        function checkAnswer() {
+            if (selectedAnswer === null) {
+                alert('Будь ласка, виберіть варіант відповіді');
+                return;
+            }
+            
+            answered = true;
+            const q = questions[currentQuestion];
+            const isCorrect = q.options[selectedAnswer].correct;
+            
+            const options = document.querySelectorAll('.option');
+            options.forEach((opt, idx) => {
+                opt.classList.add('disabled');
+                if (q.options[idx].correct) {
+                    opt.classList.add('correct');
+                }
+                if (idx === selectedAnswer && !isCorrect) {
+                    opt.classList.add('incorrect');
+                }
+            });
+            
+            if (isCorrect) {
+                score++;
+            }
+            
+            document.getElementById('submitBtn').style.display = 'none';
+            document.getElementById('nextBtn').style.display = 'block';
+        }
+        
+        function nextQuestion() {
+            currentQuestion++;
+            if (currentQuestion < questions.length) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+        
+        function showResults() {
+            document.getElementById('quizScreen').classList.remove('active');
+            document.getElementById('resultsScreen').classList.add('active');
+            
+            const percentage = (score / questions.length) * 100;
+            document.getElementById('scoreDisplay').textContent = `${score}/10`;
+            
+            let message = '';
+            let analysis = '';
+            
+            if (percentage === 100) {
+                message = '🎉 Відмінно! Ви готові до співбесіди!';
+                analysis = 'Ви продемонстрували відмінне знання матеріалу. Вас чекає успіх на співбесіді! Продовжуйте така ж сильну підготовку.';
+            } else if (percentage >= 80) {
+                message = '👏 Добре! Ви майже готові!';
+                analysis = 'Ваші знання дуже хороші, але рекомендується повторити кілька питань, де ви помилились.';
+            } else if (percentage >= 60) {
+                message = '📚 Непогано! Потрібне більше вивчення.';
+                analysis = 'У вас є хороша база знань, але рекомендується детальніше повторити матеріал перед співбесідою.';
+            } else {
+                message = '💪 Почніть з основ!';
+                analysis = 'Рекомендується більше вивчити матеріал. Почніть з розділу 1 та повільно просуватися далі.';
+            }
+            
+            document.getElementById('scoreMessage').textContent = message;
+            document.getElementById('scoreAnalysis').textContent = analysis;
+        }
+        
+        function restartQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            selectedAnswer = null;
+            answered = false;
+            
+            document.getElementById('startScreen').style.display = 'block';
+            document.getElementById('quizScreen').classList.remove('active');
+            document.getElementById('resultsScreen').classList.remove('active');
+        }
+    </script>
+</body>
+</html>

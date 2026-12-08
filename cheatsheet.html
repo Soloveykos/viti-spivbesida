@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Швидка Шпаргалка - Військова Співбесіда</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+        }
+        
+        .section h2 {
+            color: #667eea;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        .glossary-item {
+            margin-bottom: 15px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            border-radius: 5px;
+        }
+        
+        .glossary-item strong {
+            color: #764ba2;
+            display: block;
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+        
+        .glossary-item em {
+            color: #666;
+            font-style: italic;
+        }
+        
+        .cheatsheet {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .card {
+            background: #f8f9fa;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            padding: 20px;
+            transition: all 0.3s;
+        }
+        
+        .card:hover {
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+            transform: translateY(-3px);
+        }
+        
+        .card h3 {
+            color: #764ba2;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+        
+        .card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .card li {
+            padding-left: 25px;
+            position: relative;
+            margin-bottom: 8px;
+        }
+        
+        .card li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+        }
+        
+        .key-points {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+            line-height: 1.8;
+        }
+        
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+        }
+        
+        .table th {
+            background: #667eea;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: bold;
+        }
+        
+        .table td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .table tr:hover {
+            background: #f8f9fa;
+        }
+        
+        code {
+            background: #f0f0f0;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #d63384;
+        }
+        
+        .acronym {
+            background: #e8f4f8;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: bold;
+            color: #0066cc;
+        }
+        
+        footer {
+            background: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            border-top: 2px solid #667eea;
+            color: #666;
+        }
+        
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .cheatsheet {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>⚡ Швидка Шпаргалка</h1>
+            <p>Ключові факти для усної співбесіди</p>
+        </header>
+        
+        <div class="content">
+            <!-- РОЗДІЛ 1: ТТХ Зброї -->
+            <div class="section">
+                <h2>🔫 ТТХ Зброї</h2>
+                
+                <div class="cheatsheet">
+                    <div class="card">
+                        <h3>ПМ (Пістолет Макарова)</h3>
+                        <ul>
+                            <li>Калібр: 9×18 мм</li>
+                            <li>Маса: 795 г</li>
+                            <li>Магазин: 8 набоїв</li>
+                            <li>Дальність: 50 м</li>
+                            <li>Вісь каналу: 110 мм</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>АК-74 (Автомат Калашникова)</h3>
+                        <ul>
+                            <li>Калібр: 5,45×39 мм</li>
+                            <li>Маса: 3,6 кг</li>
+                            <li>Магазин: 30 набоїв</li>
+                            <li>Темп: 600 пострілів/хв</li>
+                            <li>Дальність: 1000 м</li>
+                            <li>Довжина: 943 мм</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- РОЗДІЛ 2: Скорочення та Абревіатури -->
+            <div class="section">
+                <h2>📝 Основні Абревіатури</h2>
+                
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Абревіатура</th>
+                            <th>Розшифровка</th>
+                            <th>Опис</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="acronym">ЗСУ</span></td>
+                            <td>Збройні Сили України</td>
+                            <td>Основна військова організація</td>
+                        </tr>
+                        <tr>
+                            <td><span class="acronym">СВ</span></td>
+                            <td>Сухопутні Війська</td>
+                            <td>Наземні військові сили</td>
+                        </tr>
+                        <tr>
+                            <td><span class="acronym">ВМС</span></td>
+                            <td>Військово-Морські Сили</td>
+                            <td>Морські військові сили</td>
+                        </tr>
+                        <tr>
+                            <td><span class="acronym">ВПС</span></td>
+                            <td>Військово-Повітряні Сили</td>
+                            <td>Авіаційні військові сили</td>
+                        </tr>
+                        <tr>
+                            <td><span class="acronym">БМП</span></td>
+                            <td>Бойова машина піхоти</td>
+                            <td>Броньована машина</td>
+                        </tr>
+                        <tr>
+                            <td><span class="acronym">ПТКР</span></td>
+                            <td>Протитанковий кумулятивний снаряд</td>
+                            <td>Озброєння для боротьби з танками</td>
+                        </tr>
+                        <tr>
+                            <td><span class="acronym">ТТХ</span></td>
+                            <td>Тактико-технічні характеристики</td>
+                            <td>Параметри зброї та техніки</td>
+                        </tr>
+                        <tr>
+                            <td><span class="acronym">МГП</span></td>
+                            <td>Міжнародне гуманітарне право</td>
+                            <td>Закони та норми ведення війни</td>
+                        </tr>
+                        <tr>
+                            <td><span class="acronym">РСП</span></td>
+                            <td>Радіостанція портативна</td>
+                            <td>Портативна радіостанція</td>
+                        </tr>
+                        <tr>
+                            <td><span class="acronym">АТС</span></td>
+                            <td>Автоматична телефонна станція</td>
+                            <td>Комутаційна станція</td>
+                        </tr>
+                        <tr>
+                            <td><span class="acronym">УКХ</span></td>
+                            <td>Ультракороткі хвилі (VHF)</td>
+                            <td>Частотний діапазон 136-174 МГц</td>
+                        </tr>
+                        <tr>
+                            <td><span class="acronym">КХ</span></td>
+                            <td>Короткі хвилі (HF)</td>
+                            <td>Частотний діапазон 3-30 МГц</td>
+                        </tr>
+                        <tr>
+                            <td><span class="acronym">РБО</span></td>
+                            <td>Радіобіологічного озброєння</td>
+                            <td>Біологічна і хімічна загроза</td>
+                        </tr>
+                        <tr>
+                            <td><span class="acronym">ПМ</span></td>
+                            <td>Пістолет Макарова</td>
+                            <td>Стандартна зброя</td>
+                        </tr>
+                        <tr>
+                            <td><span class="acronym">АК</span></td>
+                            <td>Автомат Калашникова</td>
+                            <td>Основна гвинтівка</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- РОЗДІЛ 3: Глосарій Терміну -->
+            <div class="section">
+                <h2>📖 Глосарій Технічних Термінів</h2>
+                
+                <div class="glossary-item">
+                    <strong>Балістика</strong>
+                    <div>Наука про рух снаряда в стволі, у повітрі та в момент удару. Розділи: внутрішня, зовнішня, експериментальна.</div>
+                </div>
+                
+                <div class="glossary-item">
+                    <strong>Азимут</strong>
+                    <div>Кут між магнітним меридіаном та напрямком на об'єкт (0-360°). Вимірюється компасом.</div>
+                </div>
+                
+                <div class="glossary-item">
+                    <strong>Масштаб карти</strong>
+                    <div>Відношення відстані на карті до реальної відстані. Приклад: 1:50000 = 1см на карті = 500м на місцевості.</div>
+                </div>
+                
+                <div class="glossary-item">
+                    <strong>Радіостанція</strong>
+                    <div>Пристрій для передачі та прийому радіосигналів. Види: портативні (Р-166), автомобільні (Р-183), стаціонарні.</div>
+                </div>
+                
+                <div class="glossary-item">
+                    <strong>Ретранслятор</strong>
+                    <div>Пристрій, що приймає слабкий сигнал, підсилює та передає далі, розширюючи дальність зв'язку.</div>
+                </div>
+                
+                <div class="glossary-item">
+                    <strong>Маршрутизація</strong>
+                    <div>Вибір оптимального маршруту передачі даних через кілька вузлів мережі.</div>
+                </div>
+                
+                <div class="glossary-item">
+                    <strong>Комутація</strong>
+                    <div>Перенаправлення сигналу від одного каналу до іншого через АТС або комутатор.</div>
+                </div>
+                
+                <div class="glossary-item">
+                    <strong>Дюплекс</strong>
+                    <div>Режим одночасної передачі в обидві сторони (повнодуплексний режим).</div>
+                </div>
+                
+                <div class="glossary-item">
+                    <strong>Симплекс</strong>
+                    <div>Режим передачі тільки в одну сторону.</div>
+                </div>
+                
+                <div class="glossary-item">
+                    <strong>Половинний дюплекс</strong>
+                    <div>Режим передачі по чергу (спочатку одна сторона передає, потім інша).</div>
+                </div>
+            </div>
+            
+            <!-- РОЗДІЛ 4: Лідерство і Мотивація -->
+            <div class="section">
+                <h2>👥 Лідерство та Управління</h2>
+                
+                <div class="key-points">
+                    <strong>🎯 Типи лідерів:</strong><br>
+                    ✓ <strong>Автократичний</strong> - директивний, централізоване управління<br>
+                    ✓ <strong>Демократичний</strong> - участь команди, обговорення<br>
+                    ✓ <strong>Невтральний</strong> - мінімальне втручання, самоконтроль<br>
+                    ✓ <strong>Трансформаційний</strong> - вдохновляє до змін та розвитку
+                </div>
+                
+                <div class="key-points">
+                    <strong>📊 Теорія мотивації Маслоу (від нижнього до вищого рівня):</strong><br>
+                    1️⃣ Фізіологічні потреби (їжа, сон, вода)<br>
+                    2️⃣ Потреби в безпеці<br>
+                    3️⃣ Соціальні потреби (спільність, дружба)<br>
+                    4️⃣ Потреби в самоповазі (успіх, визнання)<br>
+                    5️⃣ Потреба в самоактуалізації (розвиток потенціалу)
+                </div>
+                
+                <div class="key-points">
+                    <strong>⚖️ Відмінність Лідера та Менеджера:</strong><br>
+                    <strong>Лідер:</strong> вдохновляє, розвиває потенціал, має послідовників, несе відповідальність<br>
+                    <strong>Менеджер:</strong> контролює, виконує регламент, має підлеглих, дотримується правил<br>
+                    <strong>Ідеальний лідер-менеджер:</strong> поєднує обидва - керує ефективно та лідує натхненно
+                </div>
+            </div>
+            
+            <!-- РОЗДІЛ 5: Перша Допомога -->
+            <div class="section">
+                <h2>🩹 Критична Перша Допомога</h2>
+                
+                <div class="key-points">
+                    <strong>⚠️ Ознаки критичної кровотечі:</strong><br>
+                    ✓ Артеріальна кровотеча - яскрава кров, б'ється фонтаном<br>
+                    ✓ Масивна кровотеча - обіль більше 15% від об'єму<br>
+                    ✓ Крові не зупинити повʼязуванням<br>
+                    ✓ Пульс відсутній дистальніше рани<br>
+                    ✓ Людина в шоці або втрачає свідомість
+                </div>
+                
+                <div class="key-points">
+                    <strong>🔴 Алгоритм накладання турніке:</strong><br>
+                    1️⃣ Розмістити турніке на 5-7 см <strong>вище</strong> рани<br>
+                    2️⃣ Затягти до <strong>повної зупинення</strong> кровотечі<br>
+                    3️⃣ Переконатися, що пульс відсутній дистальніше<br>
+                    4️⃣ <strong>Позначити час</strong> накладання на турніке маркером<br>
+                    5️⃣ Контролювати: максимум <strong>2 години</strong><br>
+                    ⚠️ При довшому часі → <strong>НЕКРОЗ ТКАНИН!</strong>
+                </div>
+            </div>
+            
+            <!-- РОЗДІЛ 6: Частотні Діапазони -->
+            <div class="section">
+                <h2>📊 Частотні Діапазони</h2>
+                
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Діапазон</th>
+                            <th>Частота</th>
+                            <th>Дальність</th>
+                            <th>Переваги</th>
+                            <th>Недоліки</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>КХ</strong></td>
+                            <td>3-30 МГц</td>
+                            <td>Тисячі км</td>
+                            <td>Дальні дистанції</td>
+                            <td>Велика антена</td>
+                        </tr>
+                        <tr>
+                            <td><strong>УКХ (VHF)</strong></td>
+                            <td>136-174 МГц</td>
+                            <td>20-30 км</td>
+                            <td>Портативні станції</td>
+                            <td>Пряма видимість</td>
+                        </tr>
+                        <tr>
+                            <td><strong>УКХ (UHF)</strong></td>
+                            <td>400-470 МГц</td>
+                            <td>10-15 км</td>
+                            <td>Малі антени</td>
+                            <td>Коротша дальність</td>
+                        </tr>
+                        <tr>
+                            <td><strong>СВЧ</strong></td>
+                            <td>1-30 ГГц</td>
+                            <td>Мікрохвильовий</td>
+                            <td>Супутниковий зв'язок</td>
+                            <td>Складна техніка</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- РОЗДІЛ 7: Швидкі Поради -->
+            <div class="section">
+                <h2>⚡ Поради для Запам'ятовування</h2>
+                
+                <div class="cheatsheet">
+                    <div class="card">
+                        <h3>🧠 Мнемонічні Прийоми</h3>
+                        <ul>
+                            <li><strong>ПМ</strong> = Пістолет Макарова → "Максим"</li>
+                            <li><strong>АК</strong> = Автомат Калашникова → "Калаш"</li>
+                            <li><strong>БМП</strong> = Бойова Машина Піхоти</li>
+                            <li><strong>ЗСУ</strong> = Збройні Сили України</li>
+                            <li>5 ядерних факторів: Ударна, Теплова, Радіація, Залишкова, ЕМІ</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>📚 Способи Вивчення</h3>
+                        <ul>
+                            <li>Читайте вголос 2-3 рази</li>
+                            <li>Малюйте схеми на папері</li>
+                            <li>Розповідайте відповіді колегам</li>
+                            <li>Задавайте собі запитання</li>
+                            <li>Використовуйте карточки-флешкарти</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>🎯 На Співбесіді</h3>
+                        <ul>
+                            <li>Дихайте глибоко перед відповіддю</li>
+                            <li>Говоріть впевнено й чітко</li>
+                            <li>Почніть з основного, потім деталі</li>
+                            <li>Не бійтеся сказати "не знаю"</li>
+                            <li>Поводьтеся природно й спокійно</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p><strong>✨ Останні Поради для Успіху:</strong></p>
+            <p>Регулярна практика + впевненість = успішна співбесіда! 🎖️</p>
+            <p style="margin-top: 10px; font-size: 0.9em;">Успіхів на військовій службі!</p>
+        </footer>
+    </div>
+</body>
+</html>
